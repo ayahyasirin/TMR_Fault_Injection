@@ -1,10 +1,11 @@
-#usage make (Icarus)
-#usage make SIM=verilator
 SIM = verilator
+VARIANT ?= v0
+export VARIANT
 TOPLEVEL_LANG = verilog
-VERILOG_SOURCES = $(PWD)/../rtl/counter_v0.v
-COCOTB_TOPLEVEL = counter_v0
-COCOTB_TEST_MODULES = test_inject_a
-WAVES = 1
+VERILOG_SOURCES = $(PWD)/../rtl/counter_$(VARIANT).v
+COCOTB_TOPLEVEL = counter_$(VARIANT)
+COCOTB_TEST_MODULES ?= test_smoke
+WAVES ?= 1
+SIM_BUILD = sim_build_$(SIM)_$(VARIANT)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
