@@ -1,5 +1,6 @@
 import random
 import time
+import os
 
 import cocotb
 from cocotb.clock import Clock
@@ -10,6 +11,9 @@ MASK = 0xFFFF_FFFF
 
 @cocotb.test()
 async def smoke(dut):
+    want = f"counter_{os.environ['VARIANT']}"
+    assert dut._name == want, f"loaded {dut._name}, expected {want}"
+
     random.seed(1)
     cocotb.start_soon(Clock(dut.clk, 10,unit="ns").start())
 
