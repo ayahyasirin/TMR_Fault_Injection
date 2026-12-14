@@ -22,6 +22,18 @@ Format: decision · alternatives · why · cost. Two lines per phase end: what I
 - Why: a real particle hits silicon, not logic; more FFs means more hits.
 - Cost: TMR looks slightly worse; that is the honest number.
 
-## DL-005 · open · Injection mechanism (decide in phase 1)
+## DL-005 · open(closed) · Injection mechanism (decide in phase 1)
 - Option A: simulator-level deposit from cocotb on internal FF signals.
 - Option B: injection hooks in RTL (`seu_mask` XOR on FF inputs, under `ifdef`).
+
+## DL-005 · 2026-12-14 · Injection via simulator-level deposit (Option A)
+- Alternatives: RTL hooks (`seu_mask` XOR under `ifdef`).
+- Why: works on Verilator 5.054 and Icarus; synthesized RTL stays untouched
+  (REQ-07 needs clean RTL); speed ~38k cycles/s → full campaign ≈1 h (REQ-08 OK).
+  Option B not tried: A met every criterion, the trial would cost time with no decision value.
+- Cost: injector depends on internal signal names; every variant must expose its
+  state registers under predictable names.
+
+  ### Phase 1 end
+- Learned: cocotb writes are deferred until the next await; readback needs a time step.
+- Risk change: runtime risk closed; new risk = enumerating FF targets in TMR variants.
